@@ -2,23 +2,27 @@
 // Services.astro
 const services = [
   {
-    title: "Custom Home Builds",
-    description: "From concept to completion, we build structurally sound and aesthetically stunning custom homes.",
+    title: "Full Home Renovations",
+    href: "/services/full-home",
+    description: "Complete interior transformations, from demolition and framing to mechanical upgrades and finishing, managed by one team.",
     image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=800"
   },
   {
-    title: "Modern Renovations",
-    description: "Transform your existing space with premium materials and contemporary design principles.",
+    title: "Kitchen & Bathroom Renovations",
+    href: "/services/kitchen",
+    description: "Custom kitchens with built-in storage and premium surfaces, and bathrooms built on properly waterproofed showers and precise tile work.",
     image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=800"
   },
   {
-    title: "Commercial Build-Outs",
-    description: "Functional, professional spaces designed to elevate your business operations and brand.",
+    title: "Basement & Condo Renovations",
+    href: "/services/basement",
+    description: "Finished basements with proper moisture protection and insulation, and condo renovations coordinated with building management rules.",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800"
   },
   {
-    title: "Exterior Makeovers",
-    description: "Boost curb appeal with our exterior renovation services, including siding, roofing, and facades.",
+    title: "Home Additions",
+    href: "/services/addition",
+    description: "Additions designed to match the existing home, with foundations, framing and roof tie-ins built for a seamless result.",
     image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800"
   }
 ];
@@ -27,13 +31,13 @@ const services = [
   <div class="max-w-7xl mx-auto px-6">
     <div class="mb-16 md:mb-24 max-w-2xl reveal">
       <h2 class="text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mb-6 font-serif">
-        Our Expertise
+        Renovation Services in Vaughan &amp; the GTA
       </h2>
       <p class="text-lg text-slate-600 leading-relaxed mb-8">
-        We deliver uncompromising quality across a range of specialized construction services. Every project is executed with precision and care.
+        Whether you are updating one room or renovating the whole house, every project gets the same planning, supervision and attention to detail.
       </p>
       <a href="/services" class="inline-flex items-center justify-center px-8 py-3 bg-accent text-white font-medium text-base rounded-none hover:bg-accent-hover hover:shadow-lg transition-all duration-500 ease-in-out border border-slate-900">
-        Learn more
+        View All Services
       </a>
     </div>
 
@@ -57,7 +61,7 @@ const services = [
               <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
             </div>
             <h3 class="text-2xl font-semibold text-slate-900 mb-3 group-hover:text-accent transition-colors font-serif">
-              {service.title}
+              <a href={service.href}>{service.title}</a>
             </h3>
             <p class="text-slate-600 leading-relaxed">
               {service.description}

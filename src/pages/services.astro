@@ -6,37 +6,41 @@ import { Building2, Hammer, PaintRoller, Ruler } from 'lucide-astro';
 
 const serviceItems = [
   {
-    title: "Architecture & Design",
-    description: "Our award-winning architects craft blueprints that blend visionary aesthetics with structural pragmatism.",
+    title: "Design & Planning",
+    href: "/services/design",
+    description: "Layouts, 3D visualization and material selection that balance how your home looks with how it is built.",
     icon: Ruler
   },
   {
-    title: "Custom Construction",
-    description: "From laying the foundation to the final brushstroke, we build from the ground up with unmatched precision.",
+    title: "Full Home Renovations",
+    href: "/services/full-home",
+    description: "From demolition and framing to the final coat of paint, we renovate complete homes with careful precision.",
     icon: Hammer
   },
   {
-    title: "Premium Renovation",
-    description: "Breathe new life into your existing space. We handle complete interior and exterior transformations.",
+    title: "Kitchens, Bathrooms & Basements",
+    href: "/services/kitchen",
+    description: "Custom kitchens, spa-style bathrooms and finished basements, each built on properly prepared structure and mechanicals.",
     icon: PaintRoller
   },
   {
-    title: "Commercial Build-Outs",
-    description: "Elevate your business with customized commercial spaces tailored exactly to your operational needs.",
+    title: "Condos & Home Additions",
+    href: "/services/condos",
+    description: "Condo renovations coordinated with building management, and additions designed to blend with your existing home.",
     icon: Building2
   }
 ];
 ---
 
-<Layout title="Services | TORVIX">
+<Layout title="Renovation Services in Vaughan & the GTA | Torvix" description="Design and planning, full home renovations, kitchens, bathrooms, basements, condos and home additions. Explore Torvix renovation services in Vaughan and the GTA.">
   <Header />
   
   <main class="flex-grow pt-32 pb-24 bg-slate-50 min-h-screen">
     <div class="max-w-7xl mx-auto px-6">
       <div class="text-center reveal mb-16">
-        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6">Our Services</h1>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6">Renovation Services in Vaughan &amp; the GTA</h1>
         <p class="text-xl text-slate-600 max-w-2xl mx-auto">
-          Comprehensive construction solutions designed with excellence and executed with precision.
+          From a single room to a complete home, one team handles design, project management and construction.
         </p>
       </div>
 
@@ -49,7 +53,7 @@ const serviceItems = [
               <div class="w-14 h-14 bg-accent-soft rounded-none flex items-center justify-center text-accent mb-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
                 <Icon class="w-7 h-7" />
               </div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
+              <h2 class="text-xl font-bold text-slate-900 mb-3"><a href={service.href}>{service.title}</a></h2>
               <p class="text-slate-600 leading-relaxed">
                 {service.description}
               </p>
