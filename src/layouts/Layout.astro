@@ -9,8 +9,8 @@ interface Props {
 	description?: string;
 }
 
-const defaultTitle = 'Torvix | Home Renovation Contractor in Vaughan & the GTA';
-const defaultDescription = 'Torvix is a design-build renovation company in Vaughan, ON. Full home, kitchen, bathroom, basement and condo renovations and additions across the GTA.';
+const defaultTitle = 'Torvix | Home Renovation Contractor in the GTA';
+const defaultDescription = 'Torvix is a design-build renovation company in the GTA. Full home, kitchen, bathroom, basement and condo renovations and additions across the GTA.';
 const { title, description = defaultDescription } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://torvix.ca');
 ---
