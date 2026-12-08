@@ -1,5 +1,13 @@
 ---
 // Hero.astro
+import { BadgeCheck, HardHat, Shield, Award } from 'lucide-astro';
+
+const trust = [
+  { label: 'Licensed', icon: BadgeCheck },
+  { label: 'WSIB Covered', icon: HardHat },
+  { label: 'Fully Insured', icon: Shield },
+  { label: '1-Year Workmanship Warranty', icon: Award },
+];
 ---
 <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[80vh] flex items-center">
   <!-- Background Pattern / Image Placeholder -->
@@ -43,6 +51,15 @@
           View Our Services
         </a>
       </div>
+
+      <ul class="reveal delay-[350ms] mt-10 grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-700">
+        {trust.map(({ label, icon: Icon }) => (
+          <li class="flex items-center gap-2">
+            <Icon class="w-5 h-5 text-accent shrink-0" />
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
