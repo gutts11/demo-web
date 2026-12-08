@@ -12,7 +12,7 @@ export default defineConfig({
     '/services/bathrooms': '/services/bathroom',
     '/services/additions': '/services/addition',
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/thanks') })],
   vite: {
     plugins: [tailwindcss()]
   }

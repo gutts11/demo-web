@@ -7,11 +7,12 @@ import IntroPopup from '../components/IntroPopup.astro';
 interface Props {
 	title: string;
 	description?: string;
+	noindex?: boolean;
 }
 
 const defaultTitle = 'Torvix | Home Renovation Contractor in the GTA';
 const defaultDescription = 'Torvix is a design-build renovation company in the GTA. Full home, kitchen, bathroom, basement and condo renovations and additions across the GTA.';
-const { title, description = defaultDescription } = Astro.props;
+const { title, description = defaultDescription, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://torvix.ca');
 ---
 
@@ -25,6 +26,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://torvix.c
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonicalURL} />
+		{noindex && <meta name="robots" content="noindex, follow" />}
 		
 		<!-- Open Graph / Social Media -->
 		<meta property="og:type" content="website" />

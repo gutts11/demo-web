@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://torvix.ca/sitemap-index.xml
