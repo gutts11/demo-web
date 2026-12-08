@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const items = [
+  { title: "Design & Planning", href: "/services/design", description: "Layouts, 3D visualization and material selection before construction starts." },
+  { title: "Full Home Renovations", href: "/services/full-home", description: "Complete interior renovations, from demolition and framing to the final finishes." },
+  { title: "Kitchen Renovations", href: "/services/kitchen", description: "Custom kitchens with smart storage, integrated appliances and durable surfaces." },
+  { title: "Bathroom Renovations", href: "/services/bathroom", description: "Properly waterproofed showers, precise tile work and quality fixtures." },
+  { title: "Basement Renovations", href: "/services/basement", description: "Finished basements and secondary suites with moisture protection and insulation." },
+  { title: "Condo Renovations", href: "/services/condos", description: "Condo renovations planned around building rules and board requirements." },
+  { title: "Home Additions", href: "/services/addition", description: "Additions designed to match your home, inside and out." }
+];
+---
+
+<Layout title="Residential Renovations in the GTA | Torvix" description="Residential renovations in the GTA: full homes, kitchens, bathrooms, basements, condos, additions and design, managed by one team.">
+  <Header />
+  <main class="flex-grow pt-32 pb-24 bg-[#f9f8f6] min-h-screen text-[#1a1a1a]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-16 mt-8 max-w-2xl">
+        <h1 class="text-4xl lg:text-6xl font-bold tracking-tight mb-6 font-serif reveal">Residential Renovations</h1>
+        <p class="text-lg md:text-xl leading-relaxed reveal delay-100 font-sans tracking-wide">
+          From a single room to the whole house, every residential project gets the same planning, supervision and attention to detail.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {items.map((item) => (
+          <a href={item.href} class="reveal block bg-white p-8 rounded-none border border-slate-200 hover:shadow-xl hover:border-accent-soft transition-all duration-300 group">
+            <h2 class="text-xl font-semibold mb-3 font-serif group-hover:text-accent transition-colors">{item.title}</h2>
+            <p class="text-slate-600 leading-relaxed">{item.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

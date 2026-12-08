@@ -2,7 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { Building2, Hammer, PaintRoller, Ruler } from 'lucide-astro';
+import { Building2, Hammer, Home, PaintRoller, Ruler, Store } from 'lucide-astro';
+
+const mainServices = [
+  { title: "Custom Homes", href: "/services/custom-home", description: "New homes built from your plans, with design coordination, permits, construction and finishing managed by one team.", icon: Home },
+  { title: "Commercial", href: "/services/commercial", description: "Offices, retail units and other business spaces, renovated and built out around your schedule.", icon: Store },
+  { title: "Residential", href: "/services/residential", description: "Full homes, kitchens, bathrooms, basements, condos and additions across the GTA.", icon: Hammer }
+];
 
 const serviceItems = [
   {
@@ -32,18 +38,34 @@ const serviceItems = [
 ];
 ---
 
-<Layout title="Renovation Services in the GTA | Torvix" description="Design and planning, full home renovations, kitchens, bathrooms, basements, condos and home additions. Explore Torvix renovation services in the GTA.">
+<Layout title="Construction & Renovation Services in the GTA | Torvix" description="Custom homes, commercial projects and residential renovations: full homes, kitchens, bathrooms, basements, condos and additions across the GTA.">
   <Header />
   
   <main class="flex-grow pt-32 pb-24 bg-slate-50 min-h-screen">
     <div class="max-w-7xl mx-auto px-6">
       <div class="text-center reveal mb-16">
-        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6">Renovation Services</h1>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6">Our Services</h1>
         <p class="text-xl text-slate-600 max-w-2xl mx-auto">
-          From a single room to a complete home, one team handles design, project management and construction.
+          Custom homes, commercial projects and residential renovations. One team handles design, project management and construction.
         </p>
       </div>
 
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+        {mainServices.map((service) => {
+          const Icon = service.icon;
+          return (
+            <a href={service.href} class="reveal block bg-white p-10 rounded-none shadow-sm border border-slate-200 hover:shadow-xl hover:border-accent-soft transition-all duration-300 group">
+              <div class="w-14 h-14 bg-accent-soft rounded-none flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                <Icon class="w-7 h-7" />
+              </div>
+              <h2 class="text-2xl font-bold text-slate-900 mb-3">{service.title}</h2>
+              <p class="text-slate-600 leading-relaxed">{service.description}</p>
+            </a>
+          )
+        })}
+      </div>
+
+      <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-10 text-center reveal"><a href="/services/residential" class="hover:text-accent transition-colors">Residential Renovation Services</a></h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {serviceItems.map((service, index) => {
           const delayClass = `delay-${(index + 1) * 100}`;
@@ -53,7 +75,7 @@ const serviceItems = [
               <div class="w-14 h-14 bg-accent-soft rounded-none flex items-center justify-center text-accent mb-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
                 <Icon class="w-7 h-7" />
               </div>
-              <h2 class="text-xl font-bold text-slate-900 mb-3"><a href={service.href}>{service.title}</a></h2>
+              <h3 class="text-xl font-bold text-slate-900 mb-3"><a href={service.href}>{service.title}</a></h3>
               <p class="text-slate-600 leading-relaxed">
                 {service.description}
               </p>
