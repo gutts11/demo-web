@@ -3,6 +3,7 @@ import '@fontsource/inter';
 import '@fontsource/playfair-display';
 import '../styles/global.css';
 import IntroPopup from '../components/IntroPopup.astro';
+import ChatWidget from '../components/ChatWidget.astro';
 
 interface Props {
 	title: string;
@@ -194,6 +195,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://torvix.c
 				});
 			}
 		</script>
+
+		<ChatWidget
+			siteName="Torvix Construction"
+			accent="#2d4a3e"
+			formAction="https://formspree.io/f/mgobqnkr"
+			greeting="Hi! 👋 Planning a renovation? Ask me anything or get a free estimate."
+			welcome="Hi, I'm the Torvix assistant. I can answer questions about our renovations and help you book a free estimate. What are you planning?"
+			bottom="164px"
+			bottomMobile="164px"
+			rightMobile="24px"
+		/>
 
 		<!-- Floating Action Buttons -->
 		<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
