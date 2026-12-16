@@ -4,21 +4,31 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const galleryImages = [
-  "/images/düzenlenmiş/Bathroom/After/img_0011.webp",
-  "/images/düzenlenmiş/Design/After/img_3853.webp",
-  "/images/düzenlenmiş/Addition/Before & During/img_5137.webp",
-  "/images/düzenlenmiş/Bathroom/After/img_3845.webp",
-  "/images/düzenlenmiş/Design/After/img_4978.webp",
-  "/images/düzenlenmiş/Bathroom/After/img_4975.webp",
-  "/images/düzenlenmiş/Full Home Renovation/After/img_6012.webp",
-  "/images/düzenlenmiş/Bathroom/After/img_5057.webp",
-  "/images/düzenlenmiş/Design/After/img_6018.webp",
-  "/images/düzenlenmiş/Bathroom/After/img_6017.webp",
-  "/images/düzenlenmiş/Kitchen/After/img_6006.webp",
-  "/images/düzenlenmiş/Bathroom/After/img_9280.webp",
-  "/images/düzenlenmiş/Addition/Before & During/img_9274.webp",
-  "/images/düzenlenmiş/Bathroom/After/img_9571.webp",
-  "/images/düzenlenmiş/Design/After/img_7140.webp"
+  { src: "/images/site/full-home-1.webp", alt: "Modern home with covered terrace and pool" },
+  { src: "/images/site/kitchen-1.webp", alt: "Open-concept kitchen with grey cabinetry and dark stone island" },
+  { src: "/images/site/bathroom-4.webp", alt: "Bathroom with blue agate feature wall and glass shower" },
+  { src: "/images/site/bathroom-5.webp", alt: "Long bathroom with freestanding tub and cove lighting" },
+  { src: "/images/site/condo-bathroom-1.webp", alt: "Condo bathroom with black fixtures and dark shower wall" },
+  { src: "/images/site/dining-room-1.webp", alt: "Dining room with live-edge table and built-in shelving" },
+  { src: "/images/site/design-1.webp", alt: "Design render of a living room with custom millwork" },
+  { src: "/images/düzenlenmiş/Bathroom/After/img_3845.webp", alt: "Bathroom renovation" },
+  { src: "/images/düzenlenmiş/Addition/Before & During/img_5137.webp", alt: "Cedar sauna" },
+  { src: "/images/site/kitchen-2.webp", alt: "White custom kitchen with a waterfall island" },
+  { src: "/images/site/kitchen-4.webp", alt: "Light kitchen with wood-grain range hood and large island" },
+  { src: "/images/site/bathroom-2.webp", alt: "Bathroom with backlit floral mosaic wall" },
+  { src: "/images/site/condo-living-room-1.webp", alt: "Open-concept condo living room and kitchen" },
+  { src: "/images/site/living-room-1.webp", alt: "Living room with stone fireplace and lit wood shelving" },
+  { src: "/images/site/wine-wall-1.webp", alt: "Glass wine wall with backlit stone" },
+  { src: "/images/düzenlenmiş/Design/After/img_3853.webp", alt: "Laundry room with wood cabinetry and dark stone" },
+  { src: "/images/düzenlenmiş/Bathroom/After/img_9280.webp", alt: "Steam shower with chevron tile and bench" },
+  { src: "/images/düzenlenmiş/Addition/Before & During/img_9274.webp", alt: "Indoor pool with arched windows" },
+  { src: "/images/site/kitchen-3.webp", alt: "Kitchen with marble-look island and matching backsplash" },
+  { src: "/images/site/bathroom-1.webp", alt: "Bathroom with freestanding tub and stone-tiled walk-in shower" },
+  { src: "/images/site/bathroom-3.webp", alt: "Grey tiled wet room with freestanding tub" },
+  { src: "/images/site/condo-bedroom-1.webp", alt: "Condo bedroom with pendant lights and city view" },
+  { src: "/images/site/staircase-1.webp", alt: "Floating wood staircase with glass railing" },
+  { src: "/images/site/basement-1.webp", alt: "Finished basement with kitchen and island" },
+  { src: "/images/düzenlenmiş/Design/After/img_6018.webp", alt: "Walk-in closet with custom shelving" }
 ];
 ---
 
@@ -43,18 +53,21 @@ const galleryImages = [
       <div class="max-w-[1600px] mx-auto px-6">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
           
-          {galleryImages.map((src, index) => (
+          {galleryImages.map((image, index) => (
             <div class={`reveal group relative ${index % 5 === 0 ? 'md:col-span-2 lg:col-span-2' : ''}`}>
-              <div class="overflow-hidden rounded-none border border-slate-200 bg-slate-100 aspect-square md:aspect-[4/3] w-full">
+              <div class="overflow-hidden rounded-none border border-slate-200 bg-slate-100 aspect-square md:aspect-[4/3] w-full min-h-full relative">
                 <img 
-                  src={src} 
-                  alt={`Torvix Project ${index + 1}`} 
+                  src={image.src} 
+                  alt={image.alt} 
                   class="w-full h-full object-cover transition-transform duration-[1.5s] ease-in-out group-hover:scale-[1.03]"
                   width="800"
                   height="600"
                   loading={index < 4 ? "eager" : "lazy"}
                   decoding="async"
                 />
+                {image.alt.startsWith("Design render") && (
+                  <span class="absolute bottom-4 left-4 bg-white/90 text-[#1a1a1a] text-xs font-sans tracking-widest uppercase px-3 py-2">Design render</span>
+                )}
               </div>
             </div>
           ))}

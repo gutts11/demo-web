@@ -2,10 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
 
 const images = [
-  "/images/düzenlenmiş/Kitchen/After/img_6006.webp",
-  "/images/düzenlenmiş/Full Home Renovation/After/img_6012.webp"
+  "/images/site/kitchen-2.webp",
+  "/images/site/kitchen-3.webp"
+];
+
+const moreImages = [
+  { src: "/images/site/kitchen-1.webp", alt: "Open-concept kitchen with grey cabinetry and dark stone island" },
+  { src: "/images/site/kitchen-4.webp", alt: "Light kitchen with wood-grain range hood and large island" }
 ];
 ---
 
@@ -26,13 +32,13 @@ const images = [
                 <div class="reveal break-inside-avoid relative group">
                     <div class="overflow-hidden rounded-none border border-slate-200 h-64 md:h-[500px] lg:h-[600px] w-full bg-slate-100">
                         <img src={images[0]} 
-                            alt="Kitchen Remodeling Preparation"
+                            alt="White custom kitchen with a waterfall island"
                             class="w-full h-full object-cover rounded-none"
                             
                         / width="800" height="600" loading="lazy" decoding="async" />
                     </div>
                     <p class="mt-4 text-xs font-sans tracking-widest uppercase text-slate-500 border-l border-slate-300 pl-4">
-                        Structural framing and spatial optimization for a custom open-concept kitchen layout.
+                        Full-height white cabinetry with a waterfall island and integrated storage wall.
                     </p>
                 </div>
                 <div class="reveal delay-200">
@@ -60,18 +66,19 @@ const images = [
                 <div class="order-1 lg:order-2 reveal delay-200 break-inside-avoid relative group">
                     <div class="overflow-hidden rounded-none border border-slate-200 h-64 md:h-[500px] lg:h-[600px] w-full bg-slate-100">
                         <img src={images[1]} 
-                            alt="Kitchen Rough-in Detail"
+                            alt="Kitchen with marble-look island and matching backsplash"
                             class="w-full h-full object-cover rounded-none"
                             
                             
                         / width="800" height="600" loading="lazy" decoding="async" />
                     </div>
                     <p class="mt-4 text-xs font-sans tracking-widest uppercase text-slate-500 border-l border-slate-300 pl-4">
-                        Advanced electrical and ventilation rough-ins preparing for custom luxury range hoods.
+                        Veined countertops carried up the backsplash, with a matching island.
                     </p>
                 </div>
             </div>
         </div>
+        <ServiceGallery images={moreImages} />
 	</main>
 	<Footer />
 </Layout>

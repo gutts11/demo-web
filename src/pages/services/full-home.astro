@@ -2,10 +2,17 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
 
 const images = [
-  "/images/düzenlenmiş/Full Home Renovation/After/img_6012.webp",
-  "/images/düzenlenmiş/Design/After/img_7140.webp"
+  "/images/site/full-home-1.webp",
+  "/images/site/living-room-1.webp"
+];
+
+const moreImages = [
+  { src: "/images/site/staircase-1.webp", alt: "Floating wood staircase with glass railing" },
+  { src: "/images/site/dining-room-1.webp", alt: "Dining room with live-edge table and built-in shelving" },
+  { src: "/images/site/wine-wall-1.webp", alt: "Glass wine wall with backlit stone" }
 ];
 ---
 
@@ -26,13 +33,13 @@ const images = [
                 <div class="reveal break-inside-avoid relative group">
                     <div class="overflow-hidden rounded-none border border-slate-200 h-64 md:h-[500px] lg:h-[600px] w-full bg-slate-100">
                         <img src={images[0]} 
-                            alt="Full Home Transformation 1"
+                            alt="Modern home with covered terrace and pool"
                             class="w-full h-full object-cover rounded-none"
                             
                         / width="800" height="600" loading="lazy" decoding="async" />
                     </div>
                     <p class="mt-4 text-xs font-sans tracking-widest uppercase text-slate-500 border-l border-slate-300 pl-4">
-                        Comprehensive gutting and advanced framing installation to support modern architectural loads.
+                        Modern home exterior with a covered terrace and pool.
                     </p>
                 </div>
                 <div class="reveal delay-200">
@@ -60,18 +67,19 @@ const images = [
                 <div class="order-1 lg:order-2 reveal delay-200 break-inside-avoid relative group">
                     <div class="overflow-hidden rounded-none border border-slate-200 h-64 md:h-[500px] lg:h-[600px] w-full bg-slate-100">
                         <img src={images[1]} 
-                            alt="Full Home Transformation 2"
+                            alt="Living room with stone fireplace and lit wood shelving"
                             class="w-full h-full object-cover rounded-none"
                             
                             
                         / width="800" height="600" loading="lazy" decoding="async" />
                     </div>
                     <p class="mt-4 text-xs font-sans tracking-widest uppercase text-slate-500 border-l border-slate-300 pl-4">
-                        Rough-in phase showcasing precision alignment of newly engineered partitions and bulkheads.
+                        Stone fireplace wall with custom shelving and cove lighting.
                     </p>
                 </div>
             </div>
         </div>
+        <ServiceGallery images={moreImages} />
 	</main>
 	<Footer />
 </Layout>
