@@ -4,25 +4,40 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const beforeAfterPairs = [
-  { 
-    before: "/images/düzenlenmiş/Addition/Before & During/img_5137.webp", 
-    after: "/images/düzenlenmiş/Design/After/img_3853.webp",
-    caption: "Extensive framing optimization to luxury open-concept layout."
+  {
+    before: "/images/before-after/kitchen-before.webp",
+    after: "/images/before-after/kitchen-after.webp",
+    caption: "Kitchen renovation: a dated layout opened up into a bright, modern kitchen with large-format porcelain floors.",
+    alt: "kitchen"
   },
-  { 
-    before: "/images/düzenlenmiş/Addition/Before & During/img_9274.webp", 
-    after: "/images/düzenlenmiş/Full Home Renovation/After/img_6012.webp",
-    caption: "Raw sub-floor and electrical rough-ins to refined finished aesthetics."
+  {
+    before: "/images/before-after/primary-bath-1-before.webp",
+    after: "/images/before-after/primary-bath-1-after.webp",
+    caption: "Primary bathroom: a built-in jacuzzi replaced with a freestanding tub and a frameless glass shower.",
+    alt: "primary bathroom"
   },
-  { 
-    before: "/images/düzenlenmiş/Addition/Before & During/img_9277.webp", 
-    after: "/images/düzenlenmiş/Kitchen/After/img_6006.webp",
-    caption: "Heavy timber structural engineering transitioning to premium cabinetry."
+  {
+    before: "/images/before-after/primary-bath-2-before.webp",
+    after: "/images/before-after/primary-bath-2-after.webp",
+    caption: "Primary bathroom: a full gut renovation with a freestanding tub, double vanity and cove lighting.",
+    alt: "primary bathroom"
+  },
+  {
+    before: "/images/before-after/condo-bath-1-before.webp",
+    after: "/images/before-after/condo-bath-1-after.webp",
+    caption: "Condo bathroom: a tub-shower combo converted into a walk-in shower with a floating vanity.",
+    alt: "condo bathroom"
+  },
+  {
+    before: "/images/before-after/condo-bath-2-before.webp",
+    after: "/images/before-after/condo-bath-2-after.webp",
+    caption: "Condo bathroom: updated with a floating vanity, frameless glass and a lit shower niche.",
+    alt: "condo bathroom"
   }
 ];
 ---
 
-<Layout title="Before & After Renovation Photos | Torvix" description="Before and after photos of Torvix renovations in the GTA, showing the construction stages behind each finished space.">
+<Layout title="Before & After Renovation Photos | Torvix" description="Before and after photos of Torvix kitchen, bathroom and condo renovations in the GTA, showing the same room before and after the work.">
   <Header />
   
   <main class="flex-grow pt-32 lg:pt-40 min-h-screen bg-[#f9f8f6]">
@@ -33,7 +48,7 @@ const beforeAfterPairs = [
           The Process: <span class="italic font-light">Before & After</span>
         </h1>
         <p class="text-lg lg:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed tracking-wide font-sans">
-          See how each space changes. We show the construction stages next to the finished result, because quality starts behind the walls.
+          See how each space changes. Every pair below shows the same room before we started and after we finished.
         </p>
       </div>
     </section>
@@ -54,7 +69,7 @@ const beforeAfterPairs = [
                     <div class="overflow-hidden rounded-none border border-slate-200 bg-slate-100 aspect-[4/5] lg:aspect-[3/4] w-full">
                         <img 
                             src={pair.before} 
-                            alt="Project Before Phase" 
+                            alt={`${pair.alt} before renovation`} 
                             class="w-full h-full object-cover transition-transform duration-[1.5s] ease-in-out group-hover:scale-[1.03]" 
                             width="800"
                             height="1000"
@@ -74,7 +89,7 @@ const beforeAfterPairs = [
                     <div class="overflow-hidden rounded-none border border-slate-200 bg-slate-100 aspect-[4/5] lg:aspect-[3/4] w-full shadow-2xl">
                         <img 
                             src={pair.after} 
-                            alt="Project After Phase" 
+                            alt={`${pair.alt} after renovation by Torvix`} 
                             class="w-full h-full object-cover transition-transform duration-[1.5s] ease-in-out group-hover:scale-[1.03]" 
                             width="800"
                             height="1000"
