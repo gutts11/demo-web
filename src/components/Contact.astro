@@ -1,20 +1,22 @@
 ---
 // Contact.astro
+// compact: form only (no heading, no section padding), for pages with their own heading.
+const { compact = false } = Astro.props;
 ---
-<section id="contact" class="py-32 lg:py-40 bg-white relative">
-  <div class="max-w-7xl mx-auto px-6">
+<section id="contact" class:list={['relative', !compact && 'py-32 lg:py-40 bg-white']}>
+  <div class:list={[!compact && 'max-w-7xl mx-auto px-6']}>
     <div class="max-w-4xl mx-auto">
       
-      <div class="text-center mb-16 reveal">
+      {!compact && <div class="text-center mb-16 reveal">
         <h2 class="text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 mb-4 font-serif">
           Request a Consultation
         </h2>
         <p class="text-lg text-slate-600 max-w-2xl mx-auto">
           Tell us about your home and what you would like to change. We will get back to you to discuss scope, budget and timing.
         </p>
-      </div>
+      </div>}
 
-      <div class="bg-slate-50 rounded-none p-8 lg:p-12 shadow-sm border border-slate-200 reveal delay-100">
+      <div class:list={['rounded-none p-8 lg:p-12 shadow-sm border border-slate-200 reveal delay-100', compact ? 'bg-white' : 'bg-slate-50']}>
         <form id="consultation-form" action="https://formspree.io/f/mgobqnkr" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="firstName" class="text-sm font-medium text-slate-700">First Name</label>

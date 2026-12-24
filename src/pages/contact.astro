@@ -11,11 +11,16 @@ import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
   
   <main class="flex-grow pt-32 pb-24 bg-slate-50 min-h-screen">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center reveal mb-16">
+      <div class="text-center reveal mb-10">
         <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6">Contact Torvix</h1>
         <p class="text-xl text-slate-600 max-w-2xl mx-auto">
           Planning a renovation? Call, email or send us your project details and our team will answer your questions.
         </p>
+      </div>
+
+      <!-- Form first: visitors come here to request a quote -->
+      <div class="mb-12">
+        <ContactForm compact />
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white p-8 md:p-12 rounded-none shadow-sm border border-slate-200 reveal delay-200">
@@ -90,11 +95,6 @@ import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
         </div>
 
       </div>
-    </div>
-    
-    <!-- Duplicate Quote Form Section -->
-    <div class="mt-12 border-t border-slate-200">
-      <ContactForm />
     </div>
   </main>
   
