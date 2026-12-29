@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
+
+const services = [
+  { title: "Tile Installation", text: "Floors, walls, showers and backsplashes in porcelain, ceramic and natural stone." },
+  { title: "Large-Format Slabs", text: "Large porcelain slabs for feature walls, showers, floors and exterior walls, with fewer grout lines." },
+  { title: "Marble", text: "Marble floors, shower walls and vanity surrounds, laid out so the veining works across the room." },
+  { title: "Granite", text: "Granite flooring and surfaces for kitchens, entrances and other busy areas of the home." },
+  { title: "Countertops", text: "Stone and porcelain countertops for kitchens, islands and bathroom vanities." },
+  { title: "Stone Installation", text: "Natural stone and mosaic details for feature walls, shower niches and pool surrounds." }
+];
+
+const steps = [
+  { title: "Send us photos", text: "Share photos of the space, rough measurements and the tile you have in mind. If you have not chosen a tile yet, that is fine." },
+  { title: "Get a quote", text: "We review the space and the material, then give you a quote for the work." },
+  { title: "Preparation", text: "We check and level the surface, and waterproof showers and other wet areas before any tile goes down." },
+  { title: "Installation", text: "We set the tile, finish the grout and edges, and walk through the result with you." }
+];
+
+const moreImages = [
+  { src: "/images/site/tile-5.webp", alt: "Shower with blue and gold patterned slab walls and a mosaic ceiling" },
+  { src: "/images/site/tile-7.webp", alt: "Indoor pool with a large-format tiled surround and dark border" },
+  { src: "/images/site/tile-6.webp", alt: "Bathroom with beige large-format floor and wall tile and a corner glass shower" }
+];
+---
+
+<Layout title="Tile & Stone Installation in the GTA | Torvix" description="Tile installation in the GTA: bathroom, shower, floor and backsplash tile, large-format slabs, marble, granite, countertops and natural stone.">
+	<Header />
+	<main class="pt-32 pb-32 lg:pb-40 bg-[#f9f8f6] text-[#1a1a1a]">
+        <div class="max-w-7xl mx-auto px-6 mb-16 md:mb-24 mt-8">
+            <h1 class="text-4xl lg:text-6xl font-bold tracking-tight mb-6 font-serif">
+                Tile &amp; Stone Installation
+            </h1>
+            <p class="text-lg md:text-xl leading-relaxed max-w-2xl font-sans tracking-wide mb-8">
+                We install tile, large-format slabs, marble, granite and natural stone in homes across the GTA, from a single backsplash to a full bathroom.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 font-sans">
+                <a href="tel:+14374329595" class="inline-block text-center px-8 py-4 bg-accent text-white font-medium border border-accent hover:bg-accent-hover transition-colors duration-300">Call (437) 432-9595</a>
+                <a href="/contact" class="inline-block text-center px-8 py-4 bg-white text-slate-900 font-medium border border-slate-900 hover:bg-slate-900 hover:text-white transition-colors duration-300">Get a quote</a>
+            </div>
+            <p class="mt-6 text-sm font-sans tracking-wide text-slate-600">Licensed, WSIB covered and fully insured. 1-year workmanship warranty.</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 mb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="overflow-hidden border border-slate-200 h-72 md:h-[500px] lg:h-[600px] w-full bg-slate-100">
+                        <img src="/images/site/tile-1.webp" alt="Bathroom with a blue patterned feature wall, glass shower and light floor tile" class="w-full h-full object-cover object-left" width="1400" height="1050" decoding="async" />
+                    </div>
+                    <p class="mt-4 text-xs font-sans tracking-widest uppercase text-slate-500 border-l border-slate-300 pl-4">
+                        Blue feature wall, glass shower and light floor tile.
+                    </p>
+                </div>
+                <div class="reveal delay-200">
+                    <h2 class="text-3xl font-serif font-semibold mb-6">Bathrooms, Showers &amp; Floors</h2>
+                    <p class="font-sans tracking-wide leading-relaxed mb-6 text-[#1a1a1a]/80">
+                        Good tile work starts underneath. We level the surface and waterproof wet areas first, then focus on straight lines, even joints and clean edges.
+                    </p>
+                    <ul class="space-y-4 font-sans tracking-wide text-[#1a1a1a]/80">
+                        <li class="flex items-start"><span class="mr-3 text-slate-400">01.</span> Shower Walls, Floors &amp; Niches</li>
+                        <li class="flex items-start"><span class="mr-3 text-slate-400">02.</span> Kitchen &amp; Bathroom Floors</li>
+                        <li class="flex items-start"><span class="mr-3 text-slate-400">03.</span> Backsplashes &amp; Feature Walls</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 mb-24">
+            <h2 class="text-3xl font-serif font-semibold mb-8 reveal">What We Install</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-300">
+                {services.map((s) => (
+                    <div class="p-8 border-r border-b border-slate-300 bg-white">
+                        <h3 class="text-xl font-serif font-semibold mb-3">{s.title}</h3>
+                        <p class="font-sans tracking-wide leading-relaxed text-[#1a1a1a]/80">{s.text}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 mb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1 reveal">
+                    <h2 class="text-3xl font-serif font-semibold mb-6">Large-Format Slabs, Marble &amp; Granite</h2>
+                    <p class="font-sans tracking-wide leading-relaxed mb-6 text-[#1a1a1a]/80">
+                        Large slabs give walls and floors a clean look with very few grout lines. They are heavy and leave little room for error, so we plan the layout, cuts and veining before installation begins.
+                    </p>
+                    <p class="font-sans tracking-wide leading-relaxed text-[#1a1a1a]/80">
+                        Renovating the whole room? See our <a href="/services/bathroom" class="underline hover:text-accent">bathroom</a> and <a href="/services/kitchen" class="underline hover:text-accent">kitchen</a> renovations.
+                    </p>
+                </div>
+                <div class="order-1 lg:order-2 reveal delay-200 grid grid-cols-2 gap-4">
+                    <div class="overflow-hidden border border-slate-200 aspect-[3/4] bg-slate-100">
+                        <img src="/images/site/tile-2.webp" alt="Bathroom with large-format slab wall, long vanity and walk-in shower" class="w-full h-full object-cover" width="1050" height="1400" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="overflow-hidden border border-slate-200 aspect-[3/4] bg-slate-100">
+                        <img src="/images/site/tile-3.webp" alt="Marble-look tiled bathroom with a glass shower and stone vanity top" class="w-full h-full object-cover" width="1050" height="1400" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="col-span-2 overflow-hidden border border-slate-200 aspect-[16/9] bg-slate-100">
+                        <img src="/images/site/tile-4.webp" alt="Polished granite kitchen floor" class="w-full h-full object-cover" width="1400" height="1050" loading="lazy" decoding="async" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <ServiceGallery images={moreImages} />
+
+        <div class="max-w-7xl mx-auto px-6 mb-24">
+            <h2 class="text-3xl font-serif font-semibold mb-8 reveal">How It Works</h2>
+            <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {steps.map((s, i) => (
+                    <li class="border-t border-slate-300 pt-6">
+                        <span class="block font-sans text-slate-400 mb-2">{`0${i + 1}.`}</span>
+                        <h3 class="text-xl font-serif font-semibold mb-3">{s.title}</h3>
+                        <p class="font-sans tracking-wide leading-relaxed text-[#1a1a1a]/80">{s.text}</p>
+                    </li>
+                ))}
+            </ol>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-slate-900 text-white p-8 md:p-14">
+                <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-4">Planning a tile project?</h2>
+                <p class="font-sans tracking-wide leading-relaxed text-slate-300 max-w-2xl mb-8">Call us or send photos of your space on WhatsApp, and we will get back to you with the next steps.</p>
+                <div class="flex flex-col sm:flex-row gap-4 font-sans">
+                    <a href="tel:+14374329595" class="inline-block text-center px-8 py-4 bg-white text-slate-900 font-medium border border-white hover:bg-slate-200 transition-colors duration-300">Call (437) 432-9595</a>
+                    <a href="https://wa.me/14374329595" target="_blank" rel="noopener noreferrer" class="inline-block text-center px-8 py-4 text-white font-medium border border-white hover:bg-white hover:text-slate-900 transition-colors duration-300">Send photos on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+	</main>
+	<Footer />
+</Layout>

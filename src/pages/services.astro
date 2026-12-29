@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { Building2, Hammer, PaintRoller, Ruler } from 'lucide-astro';
+import { Building2, Grid3x3, Hammer, PaintRoller, Ruler } from 'lucide-astro';
 
 const serviceItems = [
   {
@@ -24,6 +24,12 @@ const serviceItems = [
     icon: PaintRoller
   },
   {
+    title: "Tile & Stone Installation",
+    href: "/services/tile",
+    description: "Bathroom, shower and floor tile, backsplashes, large-format slabs, marble, granite, countertops and natural stone.",
+    icon: Grid3x3
+  },
+  {
     title: "Condos & Home Additions",
     href: "/services/condos",
     description: "Condo renovations coordinated with building management, and additions designed to blend with your existing home.",
@@ -32,7 +38,7 @@ const serviceItems = [
 ];
 ---
 
-<Layout title="Renovation Services in the GTA | Torvix" description="Design and planning, full home renovations, kitchens, bathrooms, basements, condos and home additions. Explore Torvix renovation services in the GTA.">
+<Layout title="Renovation Services in the GTA | Torvix" description="Design and planning, full home renovations, kitchens, bathrooms, basements, tile, condos and home additions. Explore Torvix renovation services in the GTA.">
   <Header />
   
   <main class="flex-grow pt-32 pb-24 bg-slate-50 min-h-screen">
@@ -44,7 +50,7 @@ const serviceItems = [
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {serviceItems.map((service, index) => {
           const delayClass = `delay-${(index + 1) * 100}`;
           const Icon = service.icon;
