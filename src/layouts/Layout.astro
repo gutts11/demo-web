@@ -39,13 +39,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://torvix.c
 		{!noindex && <StructuredData title={title || defaultTitle} description={description} url={canonicalURL.href} />}
 
 		<!-- Google Analytics 4 -->
-		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-48L7MLJXXJ"></script>
+		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXYP2VHBPJ"></script>
 		<script is:inline>
 		  window.dataLayer = window.dataLayer || [];
 		  function gtag(){dataLayer.push(arguments);}
 		  gtag('js', new Date());
 
-		  gtag('config', 'G-48L7MLJXXJ');
+		  gtag('config', 'G-HXYP2VHBPJ');
 
 		  // Contact clicks, sent to GA4 without any personal details.
 		  document.addEventListener('click', function (e) {
