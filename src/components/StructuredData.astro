@@ -1,0 +1,77 @@
+---
+// Schema.org data for search engines and AI search. Only states facts shown on the site.
+// The street address is left out on purpose: the Google Business Profile hides it.
+interface Props {
+	title: string;
+	description: string;
+	url: string;
+}
+const { title, description, url } = Astro.props;
+const site = 'https://torvix.ca';
+const businessId = `${site}/#business`;
+const websiteId = `${site}/#website`;
+const area = { '@type': 'AdministrativeArea', name: 'Greater Toronto Area, Ontario, Canada' };
+
+const services: Record<string, string> = {
+	design: 'Renovation Design & Planning',
+	'full-home': 'Full Home Renovations',
+	kitchen: 'Kitchen Renovations',
+	bathroom: 'Bathroom Renovations',
+	basement: 'Basement Renovations',
+	condos: 'Condo Renovations',
+	addition: 'Home Additions',
+};
+
+const path = new URL(url).pathname;
+const slug = path.match(/^\/services\/([^/]+)\/?$/)?.[1] ?? '';
+const serviceName = services[slug];
+
+const graph: Record<string, unknown>[] = [
+	{
+		'@type': 'GeneralContractor',
+		'@id': businessId,
+		name: 'Torvix Construction',
+		alternateName: 'Torvix',
+		url: `${site}/`,
+		image: `${site}/images/site/bathroom-1.webp`,
+		description: 'Design-build renovation company serving homeowners across the Greater Toronto Area. Licensed, WSIB covered and fully insured, with a 1-year workmanship warranty.',
+		telephone: '+1-437-432-9595',
+		email: 'torvixca@gmail.com',
+		address: { '@type': 'PostalAddress', addressRegion: 'ON', addressCountry: 'CA' },
+		areaServed: area,
+		openingHoursSpecification: {
+			'@type': 'OpeningHoursSpecification',
+			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+			opens: '08:00',
+			closes: '17:00',
+		},
+		sameAs: ['https://www.instagram.com/torvixbuilding'],
+		hasOfferCatalog: {
+			'@type': 'OfferCatalog',
+			name: 'Renovation services',
+			itemListElement: Object.entries(services).map(([s, name]) => ({
+				'@type': 'Offer',
+				itemOffered: { '@type': 'Service', name, url: `${site}/services/${s}/` },
+			})),
+		},
+	},
+	{ '@type': 'WebSite', '@id': websiteId, url: `${site}/`, name: 'Torvix', inLanguage: 'en-CA', publisher: { '@id': businessId } },
+	{ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': websiteId }, about: { '@id': businessId } },
+];
+
+if (serviceName) {
+	graph.push(
+		{ '@type': 'Service', '@id': `${url}#service`, name: serviceName, serviceType: serviceName, description, url, provider: { '@id': businessId }, areaServed: area },
+		{
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+				{ '@type': 'ListItem', position: 2, name: 'Services', item: `${site}/services/` },
+				{ '@type': 'ListItem', position: 3, name: serviceName, item: url },
+			],
+		},
+	);
+}
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/ld+json" set:html={json} />

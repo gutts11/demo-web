@@ -3,6 +3,7 @@ import '@fontsource/inter';
 import '@fontsource/playfair-display';
 import '../styles/global.css';
 import IntroPopup from '../components/IntroPopup.astro';
+import StructuredData from '../components/StructuredData.astro';
 
 interface Props {
 	title: string;
@@ -33,6 +34,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://torvix.c
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title || defaultTitle} />
 		<meta property="og:description" content={description} />
+
+		{!noindex && <StructuredData title={title || defaultTitle} description={description} url={canonicalURL.href} />}
 
 		<link rel="preconnect" href="https://ipnxlabghrlsehafkdio.supabase.co" />
 		<link rel="preconnect" href="https://res.cloudinary.com" />
