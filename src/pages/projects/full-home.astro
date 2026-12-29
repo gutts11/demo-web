@@ -2,20 +2,20 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+
+const images = [
+  { src: "/images/site/living-room-1.webp", alt: "Living room with stone fireplace and lit wood shelving" },
+  { src: "/images/site/dining-room-1.webp", alt: "Dining room with live-edge table and built-in shelving" },
+  { src: "/images/site/staircase-1.webp", alt: "Floating wood staircase with glass railing" },
+  { src: "/images/site/wine-wall-1.webp", alt: "Glass wine wall with backlit stone" },
+  { src: "/images/site/full-home-1.webp", alt: "Modern home with covered terrace and pool" },
+  { src: "/images/site/basement-1.webp", alt: "Finished basement with kitchen and island" }
+];
 ---
 
-<Layout title="Full Home Renovation Projects | Torvix">
+<Layout title="Full Home Renovation Projects | Torvix" description="Photos from Torvix full home renovations in the GTA: living and dining rooms, custom shelving, floating staircases, wine walls and finished basements.">
   <Header />
-  <main class="flex-grow flex items-center justify-center py-40 min-h-screen">
-    <div class="text-center reveal">
-      <h1 class="text-4xl lg:text-6xl font-serif text-slate-900 mb-6">Full Home Renovation Projects</h1>
-      <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Our curated gallery of full home renovations is coming soon.
-      </p>
-      <a href="/" class="inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-medium rounded-none hover:bg-accent-hover transition-all duration-500 ease-in-out">
-        Return Home
-      </a>
-    </div>
-  </main>
+  <ProjectGallery heading="Full Home Renovation Projects" intro="Rooms from our full home renovations, with custom millwork, stone and lighting." serviceHref="/services/full-home" serviceLabel="About full home renovations" images={images} />
   <Footer />
 </Layout>

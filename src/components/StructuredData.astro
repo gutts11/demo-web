@@ -1,6 +1,8 @@
 ---
 // Schema.org data for search engines and AI search. Only states facts shown on the site.
 // The street address is left out on purpose: the Google Business Profile hides it.
+import { areas } from '../data-areas';
+
 interface Props {
 	title: string;
 	description: string;
@@ -10,7 +12,10 @@ const { title, description, url } = Astro.props;
 const site = 'https://torvix.ca';
 const businessId = `${site}/#business`;
 const websiteId = `${site}/#website`;
-const area = { '@type': 'AdministrativeArea', name: 'Greater Toronto Area, Ontario, Canada' };
+const area = [
+	{ '@type': 'AdministrativeArea', name: 'Greater Toronto Area, Ontario, Canada' },
+	...areas.map((name) => ({ '@type': 'City', name: `${name}, ON` })),
+];
 
 const services: Record<string, string> = {
 	design: 'Renovation Design & Planning',

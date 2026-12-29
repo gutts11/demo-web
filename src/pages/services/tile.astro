@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import AreasWeServe from '../../components/AreasWeServe.astro';
 import ServiceGallery from '../../components/ServiceGallery.astro';
 
 const services = [
@@ -53,7 +54,7 @@ const moreImages = [
                     <div class="overflow-hidden border border-slate-200 h-72 md:h-[500px] lg:h-[600px] w-full bg-slate-100">
                         <img src="/images/site/tile-1.webp" alt="Bathroom with a blue patterned feature wall, glass shower and light floor tile" class="w-full h-full object-cover object-left" width="1400" height="1050" decoding="async" />
                     </div>
-                    <p class="mt-4 text-xs font-sans tracking-widest uppercase text-slate-500 border-l border-slate-300 pl-4">
+                    <p class="mt-4 text-xs font-sans tracking-widest uppercase text-slate-600 border-l border-slate-300 pl-4">
                         Blue feature wall, glass shower and light floor tile.
                     </p>
                 </div>
@@ -63,9 +64,9 @@ const moreImages = [
                         Good tile work starts underneath. We level the surface and waterproof wet areas first, then focus on straight lines, even joints and clean edges.
                     </p>
                     <ul class="space-y-4 font-sans tracking-wide text-[#1a1a1a]/80">
-                        <li class="flex items-start"><span class="mr-3 text-slate-400">01.</span> Shower Walls, Floors &amp; Niches</li>
-                        <li class="flex items-start"><span class="mr-3 text-slate-400">02.</span> Kitchen &amp; Bathroom Floors</li>
-                        <li class="flex items-start"><span class="mr-3 text-slate-400">03.</span> Backsplashes &amp; Feature Walls</li>
+                        <li class="flex items-start"><span class="mr-3 text-slate-600">01.</span> Shower Walls, Floors &amp; Niches</li>
+                        <li class="flex items-start"><span class="mr-3 text-slate-600">02.</span> Kitchen &amp; Bathroom Floors</li>
+                        <li class="flex items-start"><span class="mr-3 text-slate-600">03.</span> Backsplashes &amp; Feature Walls</li>
                     </ul>
                 </div>
             </div>
@@ -134,7 +135,7 @@ const moreImages = [
             <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 {steps.map((s, i) => (
                     <li class="border-t border-slate-300 pt-6">
-                        <span class="block font-sans text-slate-400 mb-2">{`0${i + 1}.`}</span>
+                        <span class="block font-sans text-slate-600 mb-2">{`0${i + 1}.`}</span>
                         <h3 class="text-xl font-serif font-semibold mb-3">{s.title}</h3>
                         <p class="font-sans tracking-wide leading-relaxed text-[#1a1a1a]/80">{s.text}</p>
                     </li>
@@ -152,6 +153,7 @@ const moreImages = [
                 </div>
             </div>
         </div>
+        <div class="mt-24"><AreasWeServe /></div>
 	</main>
 	<Footer />
 </Layout>

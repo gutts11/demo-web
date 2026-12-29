@@ -2,20 +2,18 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+
+const images = [
+  { src: "/images/site/kitchen-1.webp", alt: "Open-concept kitchen with grey cabinetry and dark stone island" },
+  { src: "/images/site/kitchen-2.webp", alt: "White custom kitchen with a waterfall island" },
+  { src: "/images/site/kitchen-3.webp", alt: "Kitchen with marble-look island and matching backsplash" },
+  { src: "/images/site/kitchen-4.webp", alt: "Light kitchen with wood-grain range hood and large island" }
+];
 ---
 
-<Layout title="Kitchen Renovation Projects | Torvix">
+<Layout title="Kitchen Renovation Projects | Torvix" description="Photos of Torvix kitchen renovations in the GTA: custom cabinetry, waterfall islands, stone countertops and matching slab backsplashes.">
   <Header />
-  <main class="flex-grow flex items-center justify-center py-40 min-h-screen">
-    <div class="text-center reveal">
-      <h1 class="text-4xl lg:text-6xl font-serif text-slate-900 mb-6">Kitchen Renovation Projects</h1>
-      <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Our curated gallery of kitchen remodels is coming soon.
-      </p>
-      <a href="/" class="inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-medium rounded-none hover:bg-accent-hover transition-all duration-500 ease-in-out">
-        Return Home
-      </a>
-    </div>
-  </main>
+  <ProjectGallery heading="Kitchen Renovation Projects" intro="A selection of our kitchen work, with custom cabinetry, large islands and stone surfaces." serviceHref="/services/kitchen" serviceLabel="About kitchen renovations" images={images} />
   <Footer />
 </Layout>

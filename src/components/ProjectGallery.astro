@@ -1,0 +1,27 @@
+---
+interface Props {
+  heading: string;
+  intro: string;
+  serviceHref: string;
+  serviceLabel: string;
+  images: { src: string; alt: string }[];
+}
+const { heading, intro, serviceHref, serviceLabel, images } = Astro.props;
+---
+<main class="flex-grow pt-32 lg:pt-40 pb-24 bg-[#f9f8f6] text-[#1a1a1a]">
+  <div class="max-w-7xl mx-auto px-6">
+    <h1 class="text-4xl lg:text-6xl font-serif font-bold tracking-tight mb-6">{heading}</h1>
+    <p class="text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed mb-12">{intro}</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-14">
+      {images.map((image, i) => (
+        <div class="overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+          <img src={image.src} alt={image.alt} class="w-full h-full object-cover" width="1200" height="900" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      ))}
+    </div>
+    <div class="flex flex-col sm:flex-row gap-4">
+      <a href="/contact" class="inline-block text-center px-8 py-4 bg-accent text-white font-medium border border-accent hover:bg-accent-hover transition-colors duration-300">Get a quote</a>
+      <a href={serviceHref} class="inline-block text-center px-8 py-4 bg-white text-slate-900 font-medium border border-slate-900 hover:bg-slate-900 hover:text-white transition-colors duration-300">{serviceLabel}</a>
+    </div>
+  </div>
+</main>

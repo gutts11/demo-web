@@ -3,7 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactForm from '../components/Contact.astro';
-import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
+import AreasWeServe from '../components/AreasWeServe.astro';
+import { Clock, MapPin, Phone, Mail, Instagram } from 'lucide-astro';
 ---
 
 <Layout title="Contact Torvix | Renovation Contractor in the GTA" description="Contact Torvix to discuss your renovation in the GTA. Call +1 (437) 432-9595, email torvixca@gmail.com or send us your project details.">
@@ -35,7 +36,7 @@ import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
                 <Phone class="w-5 h-5" />
               </div>
               <div>
-                <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Phone</p>
+                <p class="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1">Phone</p>
                 <a href="tel:+14374329595" class="text-xl font-medium text-slate-900 hover:text-accent transition-colors">
                   +1 (437) 432-9595
                 </a>
@@ -47,7 +48,7 @@ import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
                 <Mail class="w-5 h-5" />
               </div>
               <div>
-                <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Email</p>
+                <p class="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1">Email</p>
                 <a href="mailto:torvixca@gmail.com" class="text-xl font-medium text-slate-900 hover:text-accent transition-colors">
                   torvixca@gmail.com
                 </a>
@@ -56,10 +57,20 @@ import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
 
             <div class="flex items-start gap-5 group">
               <div class="w-12 h-12 bg-accent-soft rounded-none flex items-center justify-center text-accent flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
+                <Clock class="w-5 h-5" />
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1">Hours</p>
+                <p class="text-xl font-medium text-slate-900 leading-relaxed">Monday to Friday, 8:00 am to 5:00 pm</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-5 group">
+              <div class="w-12 h-12 bg-accent-soft rounded-none flex items-center justify-center text-accent flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
                 <MapPin class="w-5 h-5" />
               </div>
               <div>
-                <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Address</p>
+                <p class="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1">Address</p>
                 <p class="text-xl font-medium text-slate-900 leading-relaxed">
                   11 Cidermill Ave, Unit 4<br />Concord, ON L4K 4B6
                 </p>
@@ -71,7 +82,7 @@ import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
                 <Instagram class="w-5 h-5" />
               </div>
               <div>
-                <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Social</p>
+                <p class="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-1">Social</p>
                 <a href="https://www.instagram.com/torvixbuilding" target="_blank" rel="noopener noreferrer" class="text-xl font-medium text-slate-900 hover:text-accent transition-colors">
                   @torvixbuilding
                 </a>
@@ -96,6 +107,7 @@ import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
 
       </div>
     </div>
+    <div class="mt-16"><AreasWeServe /></div>
   </main>
   
   <Footer />

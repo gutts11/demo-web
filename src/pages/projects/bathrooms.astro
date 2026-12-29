@@ -2,20 +2,20 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+
+const images = [
+  { src: "/images/site/bathroom-1.webp", alt: "Bathroom with freestanding tub and stone-tiled walk-in shower" },
+  { src: "/images/site/bathroom-4.webp", alt: "Bathroom with blue agate feature wall and glass shower" },
+  { src: "/images/site/bathroom-2.webp", alt: "Bathroom with backlit floral mosaic wall" },
+  { src: "/images/site/bathroom-3.webp", alt: "Grey tiled wet room with freestanding tub" },
+  { src: "/images/site/bathroom-5.webp", alt: "Long bathroom with freestanding tub and cove lighting" },
+  { src: "/images/site/condo-bathroom-1.webp", alt: "Condo bathroom with black fixtures and dark shower wall" }
+];
 ---
 
-<Layout title="Bathroom Renovation Projects | Torvix">
+<Layout title="Bathroom Renovation Projects | Torvix" description="Photos of Torvix bathroom renovations in the GTA: walk-in showers, freestanding tubs, large-format tile, stone feature walls and backlit mosaic.">
   <Header />
-  <main class="flex-grow flex items-center justify-center py-40 min-h-screen">
-    <div class="text-center reveal">
-      <h1 class="text-4xl lg:text-6xl font-serif text-slate-900 mb-6">Bathroom Renovation Projects</h1>
-      <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Our curated gallery of bathroom remodels is coming soon.
-      </p>
-      <a href="/" class="inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-medium rounded-none hover:bg-accent-hover transition-all duration-500 ease-in-out">
-        Return Home
-      </a>
-    </div>
-  </main>
+  <ProjectGallery heading="Bathroom Renovation Projects" intro="A selection of our bathroom work, from walk-in showers to stone feature walls." serviceHref="/services/bathroom" serviceLabel="About bathroom renovations" images={images} />
   <Footer />
 </Layout>

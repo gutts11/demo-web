@@ -1,0 +1,15 @@
+---
+import { areas } from '../data-areas';
+---
+<section class="py-16 lg:py-20 bg-white border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-serif font-semibold text-slate-900 mb-4">Areas We Serve</h2>
+    <p class="text-lg text-slate-600 leading-relaxed max-w-2xl mb-8">
+      Torvix Construction works with homeowners across the Greater Toronto Area, including:
+    </p>
+    <ul class="flex flex-wrap gap-3 font-sans">
+      {areas.map((area) => <li class="px-5 py-3 border border-slate-300 bg-[#f9f8f6] text-slate-800">{area}</li>)}
+    </ul>
+    <p class="mt-8 text-slate-600">Not on the list? <a href="/contact" class="underline hover:text-accent">Contact us</a> and we will tell you if we can help.</p>
+  </div>
+</section>
